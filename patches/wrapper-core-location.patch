@@ -1,0 +1,26 @@
+diff --git a/orbslam3_ros2/CMakeLists.txt b/orbslam3_ros2/CMakeLists.txt
+index d630b43..4bb9f96 100644
+--- a/orbslam3_ros2/CMakeLists.txt
++++ b/orbslam3_ros2/CMakeLists.txt
+@@ -15,6 +15,8 @@ if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+   add_compile_options(-Wall -Wextra -Wpedantic)
+ endif()
+ 
++set(ORB_SLAM3_ROOT_DIR "$ENV{HOME}/ORB_SLAM3")
++
+ find_package(ament_cmake REQUIRED)
+ find_package(rclcpp REQUIRED)
+ find_package(sensor_msgs REQUIRED)
+diff --git a/orbslam3_ros2/CMakeModules/FindORB_SLAM3.cmake b/orbslam3_ros2/CMakeModules/FindORB_SLAM3.cmake
+index f79ba29..db8a8a7 100644
+--- a/orbslam3_ros2/CMakeModules/FindORB_SLAM3.cmake
++++ b/orbslam3_ros2/CMakeModules/FindORB_SLAM3.cmake
+@@ -5,7 +5,7 @@
+ #
+ # To help the search ORB_SLAM3_ROOT_DIR environment variable as the path to ORB_SLAM3 root folder
+ #  e.g. `set( ORB_SLAM3_ROOT_DIR=~/ORB_SLAM3) `
+-set(ORB_SLAM3_ROOT_DIR "/home/robo-dude/ORB-SLAM3")
++set(ORB_SLAM3_ROOT_DIR "$ENV{HOME}/ORB_SLAM3")
+ 
+ message(${ORB_SLAM3_ROOT_DIR})
+ message(${ORB_SLAM3_ROOT_DIR}/include)

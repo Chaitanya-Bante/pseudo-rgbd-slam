@@ -1,0 +1,12 @@
+/build/
+/install/
+/log/
+/datasets/
+/runs/
+/src/ROS2_ORB-SLAM3_Odometry/
+__pycache__/
+*.pyc
+*.pth
+*.pt
+*.mp4
+.venv/

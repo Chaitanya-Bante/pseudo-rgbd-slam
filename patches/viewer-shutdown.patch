@@ -1,0 +1,21 @@
+--- a/src/System.cc
++++ b/src/System.cc
+@@ -523,12 +523,14 @@
+ 
+     mpLocalMapper->RequestFinish();
+     mpLoopCloser->RequestFinish();
+-    /*if(mpViewer)
++    if(mpViewer)
+     {
+         mpViewer->RequestFinish();
+-        while(!mpViewer->isFinished())
+-            usleep(5000);
+-    }*/
++        mpViewer->Release();
++        // The viewer also calls Shutdown from its Stop menu.
++        if(mptViewer->joinable() && mptViewer->get_id() != std::this_thread::get_id())
++            mptViewer->join();
++    }
+ 
+     // Wait until all thread have effectively stopped
+     /*while(!mpLocalMapper->isFinished() || !mpLoopCloser->isFinished() || mpLoopCloser->isRunningGBA())
